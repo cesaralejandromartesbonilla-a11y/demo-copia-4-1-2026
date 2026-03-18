@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://q8rh5bpm8btm"]
+
+[ext_resource type="Script" uid="uid://b81vwo060f1ww" path="res://script/creature_controller.gd" id="1_c86x2"]
+[ext_resource type="Script" uid="uid://cnm20dlf2py6k" path="res://creatures/creature_gui.gd" id="2_a3xlo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cvelp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cvelp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c86x2"]
+radius = 1.4961382
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_c86x2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_cvelp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_cvelp")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+spring_length = 5.0
+margin = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CreatureGUI" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_a3xlo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/CreatureGUI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HungerBar" type="ProgressBar" parent="HUD/CreatureGUI/VBoxContainer"]
+layout_mode = 2
+
+[node name="ThirstBar" type="ProgressBar" parent="HUD/CreatureGUI/VBoxContainer"]
+layout_mode = 2
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD/CreatureGUI/VBoxContainer"]
+layout_mode = 2
+
+[node name="GrowthBar" type="ProgressBar" parent="HUD/CreatureGUI/VBoxContainer"]
+layout_mode = 2
+
+[node name="InteractionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("SphereShape3D_c86x2")

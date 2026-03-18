@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=4 format=3 uid="uid://du44h5pogpwvx"]
+
+[ext_resource type="Script" uid="uid://bo75guvl3khwr" path="res://scripts independientes/creature_data.gd" id="1_2yawr"]
+[ext_resource type="PackedScene" uid="uid://4a37py7xsiba" path="res://creatures/character_body_3d2.tscn" id="1_r8x0k"]
+[ext_resource type="Texture2D" uid="uid://2ik48eqwp8o8" path="res://icon.svg" id="2_8nqn4"]
+
+[resource]
+script = ExtResource("1_2yawr")
+creature_name = "Nueva Criatura2"
+icon = ExtResource("2_8nqn4")
+creature_scene = ExtResource("1_r8x0k")
+max_hunger = 200.0
+max_thirst = 200.0
+base_speed = 4.0
+metadata/_custom_type_script = "uid://bo75guvl3khwr"
