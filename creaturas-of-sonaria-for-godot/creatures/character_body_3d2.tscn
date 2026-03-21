@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://4a37py7xsiba"]
+[gd_scene load_steps=7 format=3 uid="uid://4a37py7xsiba"]
 
-[ext_resource type="Script" uid="uid://b81vwo060f1ww" path="res://script/creature_controller.gd" id="1_1cbxk"]
+[ext_resource type="Script" uid="uid://b81vwo060f1ww" path="res://creatures/creature_controller.gd" id="1_1cbxk"]
+[ext_resource type="Script" uid="uid://dsqbwl28ywklb" path="res://creatures/effect_manager.gd" id="2_1cbxk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ynf8h"]
 
@@ -13,9 +14,11 @@ material = SubResource("StandardMaterial3D_1cbxk")
 [sub_resource type="SphereShape3D" id="SphereShape3D_a5hy4"]
 radius = 1.4961382
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="CharacterBody3D" type="CharacterBody3D" groups=["player"]]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("1_1cbxk")
+growth_speed = 0.005
+diet = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_ynf8h")
@@ -33,3 +36,6 @@ margin = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
 shape = SubResource("SphereShape3D_a5hy4")
+
+[node name="effect_manager" type="Node" parent="."]
+script = ExtResource("2_1cbxk")

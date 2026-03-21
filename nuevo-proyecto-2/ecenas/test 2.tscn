@@ -1,8 +1,12 @@
-[gd_scene load_steps=22 format=4 uid="uid://cwt57vh6os51l"]
+[gd_scene load_steps=14 format=3 uid="uid://cwt57vh6os51l"]
 
-[ext_resource type="Shader" uid="uid://v1xx6s0vh5af" path="res://Multitextura Simple.gdshader" id="1_2puie"]
+[ext_resource type="PackedScene" uid="uid://dp05dk5rst4xx" path="res://ecenas 2/planeta_01.tscn" id="2_2puie"]
 [ext_resource type="Script" uid="uid://cwabp0f82kg45" path="res://voxel_manager.gd" id="2_53xjt"]
-[ext_resource type="Script" uid="uid://diuknp8ey3n5x" path="res://player.gd" id="3_ewkth"]
+[ext_resource type="PackedScene" uid="uid://ccnee5xhisn5e" path="res://ecenas 2/player.tscn" id="3_53xjt"]
+[ext_resource type="PackedScene" uid="uid://cd3vhb5pq7esj" path="res://ecenas 2/pickable_item.tscn" id="4_q4kh0"]
+[ext_resource type="PackedScene" uid="uid://banxjmueceguk" path="res://ecenas 2/pickable_itemheavy.tscn" id="5_dqpiw"]
+[ext_resource type="Script" uid="uid://blqelpgav0fvh" path="res://ecenas 2/pickable_item.gd" id="6_dqpiw"]
+[ext_resource type="PackedScene" uid="uid://cjmgc878dhyo" path="res://ecenas 2/pickable_itemsmall.tscn" id="6_vwuly"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2puie"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,69 +21,33 @@ sky = SubResource("Sky_53xjt")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="Image" id="Image_2puie"]
-data = {
-"data": PackedByteArray("fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8cnJycnJycnJyfHx8cnJycnJyfHx8fHx8fHx8fHx8fHx8cnJycnJycnJycnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8goKCgoKCfHx8fHx8fHx8fHx8fHx8goKCgoKCgoKCgoKCfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8cnJycnJyfHx8fHx8cnJycnJycnJycnJycnJycnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8goKCgoKCfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8cnJycnJycnJycnJycnJycnJycnJyfHx8fHx8fHx8cnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8goKCgoKCgoKCfHx8fHx8fHx8fHx8fHx8fHx8goKCgoKCcnJycnJyfHx8fHx8fHx8fHx8cnJycnJycnJycnJyfHx8fHx8cnJycnJycnJycnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8goKCgoKCgoKCgoKCfHx8fHx8fHx8fHx8fHx8goKCgoKCgoKCgoKCfHx8cnJycnJyfHx8cnJycnJycnJycnJycnJyfHx8fHx8cnJycnJycnJycnJycnJycnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8cnJycnJycnJycnJycnJyfHx8fHx8fHx8fHx8fHx8fHx8fHx8goKCgoKC"),
-"format": "RGB8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
+[sub_resource type="Shader" id="Shader_2puie"]
+code = "shader_type spatial;
 
-[sub_resource type="Image" id="Image_53xjt"]
-data = {
-"data": PackedByteArray("I4c9I4c9I4c9I4c9JpNDI4c9I4c9JpNDH3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9JpNDI4c9I4c9I4c9JpNDI4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9JpNDI4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9JpNDI4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9JpNDI4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9JpNDI4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9JpNDI4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9JpNDI4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9JpNDI4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9JpNDI4c9I4c9JpNDI4c9I4c9I4c9I4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9JpNDI4c9I4c9I4c9JpNDI4c9I4c9H3c2I4c9I4c9I4c9I4c9I4c9H3c2JpNDI4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9I4c9H3c2I4c9"),
-"format": "RGB8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
+void fragment() {
+    // Obtenemos el ID que enviamos desde OutputType (se guarda en COLOR.r o similar según versión)
+    float type_id = floor(COLOR.r * 255.0);
+    
+    vec3 color_bioma;
+    
+    // Generamos colores matemáticamente (Procedimental)
+    if (type_id == 1.0) {
+        // Bioma 1: Tonos azulados dinámicos
+        color_bioma = vec3(0.1, 0.4, 0.7) + (sin(NODE_POSITION_WORLD.x * 0.1) * 0.05);
+    } else {
+        // Bioma 2: Tonos tierra/naranja
+        color_bioma = vec3(0.7, 0.3, 0.1) + (cos(NODE_POSITION_WORLD.z * 0.1) * 0.05);
+    }
+    
+    ALBEDO = color_bioma;
+    ROUGHNESS = 0.8;
+}"
 
-[sub_resource type="Image" id="Image_ewkth"]
-data = {
-"data": PackedByteArray("8sOT8sOT8sOT8sOT8sOT8sOT5biL5biL5biL5biL5biL5biL5biL5biL5biL5biLxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxx5biL5biL5biL5biL5biL5biL5biL5biL5biL8sOT8sOT8sOT8sOT8sOT8sOT8sOT26x95biL26x926x95biL5biL26x926x926x926x95biL5biL5biL5biL26x926x95biL5biL8sOT8sOT8sOT8sOT5biL5biL5biL5biL5biL5biL5biL5biL5biL5biLxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxx5biL5biL5biL5biL5biL5biL5biL8sOT8sOT8sOT8sOT8sOT8sOT8sOT8sOT5biL5biL26x926x95biL26x926x926x926x95biL5biL5biL26x926x926x926x95biL8sOT8sOT8sOT8sOT8sOT8sOT8sOT8sOT8sOT5biL5biL5biL5biL5biL5biL5biLxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxx5biL5biL5biL5biL5biL5biL5biL5biL5biL5biL8sOT8sOT8sOT8sOT8sOT8sOT26x926x926x926x926x926x95biL5biL5biL26x926x95biL26x926x926x95biL5biL8sOT8sOT8sOT8sOT8sOT8sOT8sOT8sOT8sOT5biL5biL5biL5biL5biL5biLxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxxxpxx8sOT8sOT8sOT8sOT8sOT8sOT5biL5biL5biL5biL5biL5biL5biL5biL5biL5biL5biL26x926x95biL5biL26x926x926x95biL5biL26x926x95biL26x926x95biL"),
-"format": "RGB8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="Texture2DArray" id="Texture2DArray_waqfr"]
-_images = Array[Image]([SubResource("Image_2puie"), SubResource("Image_53xjt"), SubResource("Image_ewkth")])
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0b26"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_53xjt"]
 render_priority = 0
-shader = ExtResource("1_2puie")
-shader_parameter/u_texture_array = SubResource("Texture2DArray_waqfr")
-shader_parameter/uv_scale = 0.5
+shader = SubResource("Shader_2puie")
 
-[sub_resource type="Curve" id="Curve_q4kh0"]
-_data = [Vector2(0, 0.42338705), 0.0, 0.0, 0, 0, Vector2(0.8950749, 0.75548595), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_rgrdn"]
-
-[sub_resource type="VoxelGeneratorNoise2D" id="VoxelGeneratorNoise2D_gthil"]
-noise = SubResource("FastNoiseLite_rgrdn")
-curve = SubResource("Curve_q4kh0")
-
-[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_pcvgs"]
-
-[sub_resource type="VoxelInstanceGenerator" id="VoxelInstanceGenerator_waqfr"]
-voxel_texture_filter_enabled = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_a0b26"]
-
-[sub_resource type="VoxelInstanceLibraryMultiMeshItem" id="VoxelInstanceLibraryMultiMeshItem_e3mpf"]
-mesh = SubResource("BoxMesh_a0b26")
-generator = SubResource("VoxelInstanceGenerator_waqfr")
-
-[sub_resource type="VoxelInstanceLibrary" id="VoxelInstanceLibrary_rgrdn"]
-_data = [0, 1, SubResource("VoxelInstanceLibraryMultiMeshItem_e3mpf")]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v8p0m"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_hnwpy"]
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_2puie"]
 
 [node name="Node" type="Node"]
 
@@ -90,38 +58,28 @@ environment = SubResource("Environment_ewkth")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="VoxelLodTerrain" type="VoxelLodTerrain" parent="."]
-material = SubResource("ShaderMaterial_a0b26")
-generator = SubResource("VoxelGeneratorNoise2D_gthil")
-mesher = SubResource("VoxelMesherTransvoxel_pcvgs")
-
-[node name="VoxelInstancer" type="VoxelInstancer" parent="VoxelLodTerrain"]
-library = SubResource("VoxelInstanceLibrary_rgrdn")
-
-[node name="VoxelManager" type="Node3D" parent="." node_paths=PackedStringArray("terrain_node", "player_node")]
+[node name="VoxelManager" type="Node3D" parent="." node_paths=PackedStringArray("player_node")]
 script = ExtResource("2_53xjt")
-terrain_node = NodePath("../VoxelLodTerrain")
 player_node = NodePath("../Player")
 
-[node name="Player" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 350.11215, 0)
-script = ExtResource("3_ewkth")
+[node name="CentroPlaneta" type="Marker3D" parent="." groups=["planetas"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-shape = SubResource("CapsuleShape3D_v8p0m")
+[node name="Planeta_01" parent="." instance=ExtResource("2_2puie")]
+voxel_bounds = AABB(-512, -512, -512, 1024, 1024, 1152)
+material = SubResource("ShaderMaterial_53xjt")
+mesher = SubResource("VoxelMesherTransvoxel_2puie")
+script = null
 
-[node name="Visuals" type="Node3D" parent="Player"]
+[node name="Player" parent="." node_paths=PackedStringArray("debug_planet") instance=ExtResource("3_53xjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 436.1538, 0)
+debug_planet = NodePath("../CentroPlaneta")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Visuals"]
-mesh = SubResource("CapsuleMesh_hnwpy")
+[node name="PickableItem" parent="." instance=ExtResource("4_q4kh0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.16671, 251.28046, 0)
 
-[node name="CameraMount" type="Node3D" parent="Player"]
+[node name="PickableItemheavy" parent="." instance=ExtResource("5_dqpiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.363828, 254.20346, 0)
+script = ExtResource("6_dqpiw")
 
-[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraMount"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-spring_length = 6.0
-margin = 0.5
-
-[node name="Camera3D" type="Camera3D" parent="Player/CameraMount/SpringArm3D"]
-
-[node name="VoxelViewer" type="VoxelViewer" parent="Player"]
+[node name="PickableItemsmall" parent="." instance=ExtResource("6_vwuly")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 9.353916, 259.26862, 0)

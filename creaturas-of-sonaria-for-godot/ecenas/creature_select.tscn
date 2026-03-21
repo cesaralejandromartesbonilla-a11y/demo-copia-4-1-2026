@@ -53,3 +53,5 @@ layout_mode = 2
 [node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/ButtonsContainer/CreatureListContainer"]
 layout_mode = 2
 text = "creature"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/ExitButton" to="." method="_on_back_pressed"]

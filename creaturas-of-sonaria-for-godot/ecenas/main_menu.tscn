@@ -47,6 +47,10 @@ text = "JUGAR"
 layout_mode = 2
 text = "CRIATURAS"
 
+[node name="CreaturesButton2" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+text = "TIENDAS DE CRIATURAS"
+
 [node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
 layout_mode = 2
 text = "AJUSTES"
@@ -57,3 +61,12 @@ text = "SALIR"
 
 [node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
 layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+
+[node name="delet" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+text = "no tocar esto borra todos tus datos"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/delet" to="." method="_on_delet_pressed"]

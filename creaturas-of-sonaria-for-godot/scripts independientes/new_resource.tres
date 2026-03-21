@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3 uid="uid://cfmmtdvb0uebw"]
 
-[ext_resource type="Script" uid="uid://bo75guvl3khwr" path="res://scripts independientes/creature_data.gd" id="1_20jw2"]
+[ext_resource type="Script" uid="uid://bo75guvl3khwr" path="res://recursos/creature_data.gd" id="1_20jw2"]
 [ext_resource type="PackedScene" uid="uid://q8rh5bpm8btm" path="res://creatures/character_body_3d.tscn" id="1_x0o45"]
 
 [resource]

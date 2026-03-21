@@ -47,39 +47,39 @@ using System;
 
 public partial class CreatureController : CharacterBody3D
 {
-    [Export] public float MaxHunger = 100f;
-    [Export] public float GrowthSpeed = 0.01f; // Cuánto crece por segundo
+	[Export] public float MaxHunger = 100f;
+	[Export] public float GrowthSpeed = 0.01f; // Cuánto crece por segundo
 
-    private float _currentHunger;
-    private float _growthPercent = 0.1f; // Empieza como cría (10%)
+	private float _currentHunger;
+	private float _growthPercent = 0.1f; // Empieza como cría (10%)
 
-    public override void _Ready()
-    {
-        _currentHunger = MaxHunger;
-        UpdateVisualScale();
-    }
+	public override void _Ready()
+	{
+		_currentHunger = MaxHunger;
+		UpdateVisualScale();
+	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        float d = (float)delta;
+	public override void _PhysicsProcess(double delta)
+	{
+		float d = (float)delta;
 
-        // Lógica de hambre
-        _currentHunger = MathF.Max(0, _currentHunger - 0.5f * d);
+		// Lógica de hambre
+		_currentHunger = MathF.Max(0, _currentHunger - 0.5f * d);
 
-        // Lógica de crecimiento (solo si no tiene hambre extrema)
-        if (_currentHunger > 20f && _growthPercent < 1.0f)
-        {
-            _growthPercent += GrowthSpeed * d;
-            UpdateVisualScale();
-        }
-        
-        // Aquí iría tu lógica de movimiento (Velocity = ...)
-        MoveAndSlide();
-    }
+		// Lógica de crecimiento (solo si no tiene hambre extrema)
+		if (_currentHunger > 20f && _growthPercent < 1.0f)
+		{
+			_growthPercent += GrowthSpeed * d;
+			UpdateVisualScale();
+		}
+		
+		// Aquí iría tu lógica de movimiento (Velocity = ...)
+		MoveAndSlide();
+	}
 
-    private void UpdateVisualScale()
-    {
-        // Escalamos el nodo visual según el crecimiento
-        Scale = Vector3.One * _growthPercent;
-    }
+	private void UpdateVisualScale()
+	{
+		// Escalamos el nodo visual según el crecimiento
+		Scale = Vector3.One * _growthPercent;
+	}
 }

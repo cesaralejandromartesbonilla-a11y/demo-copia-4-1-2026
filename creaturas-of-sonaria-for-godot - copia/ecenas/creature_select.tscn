@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3 uid="uid://bol2gtou1kka8"]
+
+[ext_resource type="Script" uid="uid://45arx3e6cx6n" path="res://script/creature_select.gd" id="1_1k0yv"]
+[ext_resource type="Script" uid="uid://c3ppihsgug1j5" path="res://ecenas/creatureshop.gd" id="2_ja7ob"]
+[ext_resource type="Script" uid="uid://bo75guvl3khwr" path="res://scripts independientes/creature_data.gd" id="2_pbrol"]
+[ext_resource type="Resource" uid="uid://igt0xx50hjs3" path="res://creatures/criatura1.tres" id="3_pbrol"]
+[ext_resource type="Resource" uid="uid://du44h5pogpwvx" path="res://creatures/creatura2.tres" id="4_hg3gh"]
+
+[node name="creatureselect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1k0yv")
+all_creatures = Array[ExtResource("2_pbrol")]([ExtResource("3_pbrol"), ExtResource("4_hg3gh")])
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 597
+theme_override_constants/margin_bottom = 273
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(505, 325)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "creaturas of temu"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+text = "JUGAR"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+text = "SALIR"
+
+[node name="CreatureListContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ButtonsContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/ButtonsContainer/CreatureListContainer"]
+layout_mode = 2
+text = "creature"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("2_ja7ob")
+data_creature_1 = ExtResource("3_pbrol")
+data_creature_2 = ExtResource("4_hg3gh")
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+
+[node name="BtnCreature1" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Criatura 1"
+
+[node name="BtnCreature2" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Criatura 2"
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/CenterContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="BtnBack" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer2"]
+layout_mode = 2
+text = "REGRESAR"
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer/CenterContainer/VBoxContainer2"]
+layout_mode = 2

@@ -3,32 +3,32 @@ extends Node
 @onready var spawn_point: Marker3D = $SpawnPoint
 
 func _ready() -> void:
-	# 1. Verificamos si realmente elegimos una criatura en el menú
 	if InventoryManager.selected_creature == null:
-		print("Error: No hay ninguna criatura seleccionada en el InventoryManager.")
-		# Opcional: Volver al menú si no hay selección
-		# get_tree().change_scene_to_file("res://main_menu.tscn")
 		return
 	
-	# 2. Obtenemos la escena (.tscn) guardada dentro de nuestro recurso (.tres)
-	var creature_res: CreatureData = InventoryManager.selected_creature
-	var creature_scene: PackedScene = creature_res.creature_scene
+	# 1. Instanciamos la escena base
+	var creature_scene = InventoryManager.selected_creature.creature_scene.instantiate()
+	add_child(creature_scene)
 	
-	if creature_scene:
-		# 3. Instanciamos (creamos) la criatura
-		var new_creature = creature_scene.instantiate()
-		
-		# 4. La posicionamos en el SpawnPoint
-		new_creature.global_transform = spawn_point.global_transform
-		
-		# 5. La añadimos a la escena
-		add_child(new_creature)
-		
-		# 6. (Opcional) Podemos pasarle las stats del .tres directamente si queremos
-		# que cada especie tenga stats diferentes:
-		if new_creature.has_method("apply_stats"):
-			new_creature.apply_stats(creature_res)
-			
-		print("¡Spawn exitoso de: ", creature_res.creature_name, "!")
+	# 2. ¿Hay datos guardados?
+	if InventoryManager.current_save_state != null:
+		load_creature_data(creature_scene, InventoryManager.current_save_state)
 	else:
-		print("Error: El recurso .tres no tiene una escena (.tscn) asignada.")
+		# Es una criatura nueva, usamos stats de la plantilla (.tres original)
+		creature_scene.global_transform = spawn_point.global_transform
+		creature_scene.apply_stats(InventoryManager.selected_creature)
+
+func load_creature_data(creature: CharacterBody3D, save: CreatureSaveState) -> void:
+	# Aplicamos los stats dinámicos
+	creature.current_health = save.current_health
+	creature.current_hunger = save.current_hunger
+	creature.current_thirst = save.current_thirst
+	creature.growth_percent = save.growth_percent
+	
+	# Aplicamos posición y rotación
+	creature.global_position = InventoryManager.current_save_state.global_position
+	creature.rotation = InventoryManager.current_save_state.global_rotation
+	
+	# Limpiamos el estado de carga para que no se repita
+	InventoryManager.current_save_state = null
+	print("Instancia cargada con éxito.")
